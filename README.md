@@ -1,45 +1,74 @@
-MCP Map Agent – Geocoding & Routing with OpenAI Agents SDK
+# **MCP Map Agent**
 
-This project implements two custom MCP (Model Context Protocol) servers for geocoding and routing, and integrates them into a single intelligent Map Assistant Agent using the OpenAI Agents SDK.
-The agent can answer natural-language questions, automatically invoke the appropriate MCP tools, and return structured geospatial information.
+This project implements two **MCP (Model Context Protocol) servers** and integrates them with the **OpenAI Agents SDK** to build a map assistant capable of geocoding, reverse geocoding, POI search, routing, travel-time estimation, and distance-matrix generation.
+
+##  Features
+
+* **Geocoding MCP Server** (Nominatim API)
+
+  * forward geocoding
+  * reverse geocoding
+  * POI search
+
+* **Routing MCP Server** (OSRM API)
+
+  * route (distance, time, GeoJSON)
+  * travel time
+  * distance matrix
+
+* **Map Agent** using OpenAI Agents SDK
+
+  * automatic tool selection
 
 
-Agent Features:
+## Installation
 
-1) Two MCP Servers
+```bash
+git clone <repo>
+cd mcp_map_agent
+python -m venv venv
+venv\Scripts\activate   
+pip install -r requirements.txt
+```
 
-Geocoding Server (OpenStreetMap Nominatim API)
+Create `.env`:
 
-Forward geocoding (address → lat/lon)
+```
+OPENAI_API_KEY=your_key
+```
 
-Reverse geocoding (lat/lon → address)
 
-POI search (restaurants, pharmacies, etc.)
+---
 
-Routing Server (OSRM API)
+## Running the Agent
 
-Compute driving route (distance, time, GeoJSON path)
+```bash
+python agent/agent.py
+```
 
-Compute travel time only
+Example query:
 
-Generate distance & duration matrices
+```
+Find the coordinates of Beirut.
+```
 
-2) OpenAI Agents SDK Integration
+---
 
-Both MCP servers are registered via MCPServerStdio
+## Testing
 
-Agent runs a model (e.g., gpt-4o-mini) that selects tools automatically
+```bash
+pytest -q
+```
 
-Fully interactive command-line interface
+---
 
-3) Async HTTP
+## Structure
 
-httpx used for real API calls
+```
+agent/agent.py          # agent setup
+servers/                # MCP servers
+tests/                  # async test suite
+```
 
-Fully non-blocking operations
+---
 
-4) Complete Test Suite
-
-Async tests for all MCP tool implementations
-
-100% test pass rate
